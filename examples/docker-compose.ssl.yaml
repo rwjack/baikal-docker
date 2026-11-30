@@ -10,7 +10,7 @@
 version: "2"
 services:
   baikal:
-    image: ghcr.io/rwjack/baikal:0.11.1
+    image: ghcr.io/rwjack/baikal:0.13.0
     restart: always
     labels:
       traefik.enable: true

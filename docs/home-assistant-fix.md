@@ -25,7 +25,7 @@ If you use a `docker-compose.yml` file, then it would look similar to this:
 ```yaml
 services:
   baikal:
-    image: ghcr.io/rwjack/baikal:0.11.1
+    image: ghcr.io/rwjack/baikal:0.13.0
     environment:
       APPLY_HOME_ASSISTANT_FIX: "true"
     # (...)

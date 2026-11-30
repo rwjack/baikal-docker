@@ -7,7 +7,7 @@ Install Baikal on [Unraid](https://unraid.net/) from the GitHub Container Regist
 1. Docker enabled in Unraid (see [Docker Management](https://wiki.unraid.net/Manual/Docker_Management))
 1. (Optional) A reverse proxy container and network for TLS
 
-**Installation Note** – Available tags are listed in the [README](https://github.com/rwjack/baikal-docker#supported-tags). Recommended pin: `ghcr.io/rwjack/baikal:0.11.1`.
+**Installation Note** – Available tags are listed in the [README](https://github.com/rwjack/baikal-docker#supported-tags). Recommended pin: `ghcr.io/rwjack/baikal:0.13.0`.
 
 **Further Installation Note** – If you use an external database such as [MariaDB](https://hub.docker.com/_/mariadb), ensure Baikal and the database can connect (same Docker network; DB user created ahead of time).
 
@@ -15,7 +15,7 @@ Install Baikal on [Unraid](https://unraid.net/) from the GitHub Container Regist
 
 1. In Unraid, go to **Docker** → **Add Container**.
 
-1. Set **Repository** to `ghcr.io/rwjack/baikal:0.11.1` (or another tag from the README).
+1. Set **Repository** to `ghcr.io/rwjack/baikal:0.13.0` (or another tag from the README).
 
 1. Switch from _Basic View_ to _Advanced View_.
 

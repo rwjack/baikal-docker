@@ -22,14 +22,14 @@ Images are published to `ghcr.io/rwjack/baikal` (nginx only).
 
 | Tag | Meaning |
 | --- | --- |
-| `0.11.1` | Current Baikal release; rebuilt on the 1st and 15th with fresh OS/PHP packages |
-| `0.11.1-2026.8.1` | Pin to a specific release or scheduled rebuild (`YYYY.M.D` UTC) |
+| `0.13.0` | Current Baikal release; rebuilt on the 1st and 15th with fresh OS/PHP packages |
+| `0.13.0-2026.12.1` | Pin to a specific release or scheduled rebuild (`YYYY.M.D` UTC) |
 | `latest` | Alias of the current version tag after each release/rebuild |
 | `testing` | Built from the `testing` branch; for pre-release validation |
 
 Version naming follows [Baikal](https://sabre.io/baikal/) itself. Multi-arch: `amd64`, `arm32v7`, `arm64v8`.
 
-Dockerfile: [`nginx.dockerfile`](nginx.dockerfile) (currently Baikal `0.11.1`).
+Dockerfile: [`nginx.dockerfile`](nginx.dockerfile) (currently Baikal `0.13.0`).
 
 ## Quick reference
 
@@ -46,7 +46,7 @@ From [sabre.io/baikal](https://sabre.io/baikal/):
 ## How to use this image
 
 ```bash
-docker run --rm -it -p 80:80 ghcr.io/rwjack/baikal:0.11.1
+docker run --rm -it -p 80:80 ghcr.io/rwjack/baikal:0.13.0
 ```
 
 Or use [examples/docker-compose.yaml](examples/docker-compose.yaml):
@@ -63,7 +63,18 @@ The image exposes `/var/www/baikal/Specific` and `/var/www/baikal/config`. Back 
 
 For bind mounts instead of named volumes, see [examples/docker-compose.localvolumes.yaml](examples/docker-compose.localvolumes.yaml).
 
+For an external database, see [examples/docker-compose.mariadb.yaml](examples/docker-compose.mariadb.yaml) or [examples/docker-compose.postgres.yaml](examples/docker-compose.postgres.yaml).
+
 On start, `/docker-entrypoint.d/40-fix-baikal-file-permissions.sh` fixes ownership. Disable with `BAIKAL_SKIP_CHOWN=true`.
+
+### Upgrading
+
+Before upgrading, back up your database and the persistent `Specific` and `config` folders.
+
+> [!IMPORTANT]
+> After updating the image and recreating the container, open Baikal's administration panel at `/admin/` (relative to your Baikal URL) and complete the upgrade wizard if prompted. Updating the container alone does not complete the Baikal upgrade; any required database migrations must be applied through the wizard before normal use can resume.
+
+See the [Baikal upgrade guide](https://sabre.io/baikal/upgrade/) for more information.
 
 ### Guides
 
@@ -75,9 +86,9 @@ On start, `/docker-entrypoint.d/40-fix-baikal-file-permissions.sh` fixes ownersh
 
 ## Image variants
 
-### `ghcr.io/rwjack/baikal:0.11.1`
+### `ghcr.io/rwjack/baikal:0.13.0`
 
-Recommended pin. Same Baikal version across rebuilds; OS and PHP packages stay current via the bi-monthly rebuild workflow. Each release and scheduled rebuild also publishes a dated tag like `0.11.1-2026.8.1`.
+Recommended pin. Same Baikal version across rebuilds; OS and PHP packages stay current via the bi-monthly rebuild workflow. Each release and scheduled rebuild also publishes a dated tag like `0.13.0-2026.12.1`.
 
 ### `ghcr.io/rwjack/baikal:latest`
 
