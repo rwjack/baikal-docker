@@ -75,6 +75,26 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Refuse to overwrite a dated tag
+        env:
+          TAGS: ${{ inputs.tags }}
+        run: |
+          # <version>-YYYY.M.D names one build for good; <version> and latest move.
+          while read -r tag; do
+            [[ "$tag" =~ -20[0-9]{2}\.[0-9]{1,2}\.[0-9]{1,2}$ ]] || continue
+            if out=$(docker buildx imagetools inspect "$tag" 2>&1); then
+              echo "::error::$tag is already published. Build again tomorrow, or delete that version first."
+              exit 1
+            elif ! grep -qi 'not found' <<<"$out"; then
+              echo "::error::Could not check whether $tag exists: $out"
+              exit 1
+            fi
+          done <<<"$TAGS"
+
+      - name: Record the build date
+        id: build-date
+        run: echo "CREATED=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
       # See https://github.com/docker/build-push-action
       - name: Build and push image
         uses: docker/build-push-action@v7
@@ -86,7 +106,7 @@ jobs:
           sbom: true
           tags: ${{ inputs.tags }}
           labels: |
-            org.opencontainers.image.created=${{ github.event.created_at }}
+            org.opencontainers.image.created=${{ steps.build-date.outputs.CREATED }}
             org.opencontainers.image.url=https://ghcr.io/${{ github.repository_owner }}/baikal
             org.opencontainers.image.documentation=https://github.com/${{ github.repository }}
             org.opencontainers.image.source=https://github.com/${{ github.repository }}
