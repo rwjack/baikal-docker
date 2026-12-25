@@ -22,14 +22,14 @@ Images are published to `ghcr.io/rwjack/baikal` (nginx only).
 
 | Tag | Meaning |
 | --- | --- |
-| `0.13.0` | Current Baikal release; rebuilt on the 1st and 15th with fresh OS/PHP packages |
-| `0.13.0-2026.12.1` | Pin to a specific release or scheduled rebuild (`YYYY.M.D` UTC) |
+| `0.13.1` | Current Baikal release; rebuilt on the 1st and 15th with fresh OS/PHP packages |
+| `0.13.1-2027.1.1` | Pin to a specific release or scheduled rebuild (`YYYY.M.D` UTC) |
 | `latest` | Alias of the current version tag after each release/rebuild |
 | `testing` | Built from the `testing` branch; for pre-release validation |
 
 Version naming follows [Baikal](https://sabre.io/baikal/) itself. Multi-arch: `amd64`, `arm32v7`, `arm64v8`.
 
-Dockerfile: [`nginx.dockerfile`](nginx.dockerfile) (currently Baikal `0.13.0`).
+Dockerfile: [`nginx.dockerfile`](nginx.dockerfile) (currently Baikal `0.13.1`).
 
 ## Quick reference
 
@@ -46,7 +46,7 @@ From [sabre.io/baikal](https://sabre.io/baikal/):
 ## How to use this image
 
 ```bash
-docker run --rm -it -p 80:80 ghcr.io/rwjack/baikal:0.13.0
+docker run --rm -it -p 80:80 ghcr.io/rwjack/baikal:0.13.1
 ```
 
 Or use [examples/docker-compose.yaml](examples/docker-compose.yaml):
@@ -86,9 +86,9 @@ See the [Baikal upgrade guide](https://sabre.io/baikal/upgrade/) for more inform
 
 ## Image variants
 
-### `ghcr.io/rwjack/baikal:0.13.0`
+### `ghcr.io/rwjack/baikal:0.13.1`
 
-Recommended pin. Same Baikal version across rebuilds; OS and PHP packages stay current via the bi-monthly rebuild workflow. Each release and scheduled rebuild also publishes a dated tag like `0.13.0-2026.12.1`.
+Recommended pin. Same Baikal version across rebuilds; OS and PHP packages stay current via the bi-monthly rebuild workflow. Each release and scheduled rebuild also publishes a dated tag like `0.13.1-2027.1.1`.
 
 ### `ghcr.io/rwjack/baikal:latest`
 

@@ -4,7 +4,7 @@
 version: "2"
 services:
   baikal:
-    image: ghcr.io/rwjack/baikal:0.13.0
+    image: ghcr.io/rwjack/baikal:0.13.1
     restart: always
     environment:
       MSMTPRC: |
